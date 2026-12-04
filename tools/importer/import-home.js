@@ -239,9 +239,11 @@ export default {
       WebImporter.rules.adjustImageUrls(element, url, params.originalURL);
     });
 
-    // A folder URL (trailing slash, e.g. /en-us/) maps to that folder's index document.
+    // The JLL US homepage (/en-us/) is the site's root homepage (/index). Any other folder URL
+    // (trailing slash) maps to that folder's index document.
     const { pathname } = new URL(params.originalURL);
-    const rawPath = (pathname.endsWith('/') ? `${pathname}index` : pathname).replace(/\.html?$/, '');
+    const homePath = /^\/en-us\/?$/.test(pathname) ? '/' : pathname;
+    const rawPath = (homePath.endsWith('/') ? `${homePath}index` : homePath).replace(/\.html?$/, '');
     const path = WebImporter.FileUtils.sanitizePath(rawPath);
 
     return [{

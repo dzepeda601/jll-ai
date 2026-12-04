@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://www.jll.com/en-us/",
+  "path": "index",
+  "timestamp": "2026-12-04T01:28:53.510Z",
+  "title": "JLL | Commercial Real Estate and Property Investment",
+  "template": "home",
+  "blocks": [
+    "carousel-hero",
+    "tabs-stacked",
+    "columns-alternating",
+    "carousel-split",
+    "hero-banner"
+  ],
+  "importScript": "0b3edee1161e"
+}

@@ -1676,7 +1676,8 @@ var CustomImportScript = (() => {
         WebImporter.rules.adjustImageUrls(element, url, params.originalURL);
       });
       const { pathname } = new URL(params.originalURL);
-      const rawPath = (pathname.endsWith("/") ? `${pathname}index` : pathname).replace(/\.html?$/, "");
+      const homePath = /^\/en-us\/?$/.test(pathname) ? "/" : pathname;
+      const rawPath = (homePath.endsWith("/") ? `${homePath}index` : homePath).replace(/\.html?$/, "");
       const path = WebImporter.FileUtils.sanitizePath(rawPath);
       return [{
         element: main,
