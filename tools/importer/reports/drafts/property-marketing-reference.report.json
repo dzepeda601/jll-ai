@@ -1,0 +1,19 @@
+{
+  "status": "success",
+  "url": "https://www.jll.com/en-us/services/leasing-for-owners/property-marketing",
+  "path": "drafts/property-marketing-reference",
+  "timestamp": "2026-12-04T02:31:39.192Z",
+  "title": "Property marketing services - Leasing | JLL",
+  "template": "service-detail",
+  "blocks": [
+    "hero-split",
+    "cards-stats",
+    "carousel-split",
+    "cards-eyebrow",
+    "cards-eyebrow",
+    "cards-eyebrow",
+    "hero-photo-panel",
+    "form"
+  ],
+  "importScript": "5e449dd6f402"
+}
