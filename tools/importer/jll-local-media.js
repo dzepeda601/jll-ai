@@ -1,7 +1,7 @@
 /* eslint-disable */
 /* global WebImporter */
 // Points a page's media (img/source src and srcset, links to media files) at the copies stored in
-// the project's media folder, using tools/importer/media-map.json, which
+// the project's /media folder, using tools/importer/media-map.json, which
 // tools/importer/localize-media.mjs writes when it downloads them. Media that isn't in the map yet
 // stays remote: run localize-media.mjs for the page to store it.
 //

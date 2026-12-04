@@ -3,12 +3,12 @@
 // and stores it in the project's media folder, so pages no longer load media from jll.com and
 // its image services.
 //
-// Each page's media goes to content/media-da/<page path>/<name>-<hash>.<ext>, the local mirror of
-// the page's media folder in Document Authoring (<page folder>/.<page name>/). <hash> is the first
+// Each page's media goes to content/media/<page path>/<name>-<hash>.<ext>, the local copy of the
+// project's /media folder in Document Authoring (/media/<page path>/ there too). <hash> is the first
 // 8 hex digits of the MD5 of the source URL, so the same URL always gets the same file name.
 //
 // The page is rewritten to the local copies and tools/importer/media-map.json records
-// { "<page path>": { "<source URL>": "/media-da/..." } }. The import scripts read that map
+// { "<page path>": { "<source URL>": "/media/..." } }. The import scripts read that map
 // (transformers/jll-local-media.js), so re-importing a page keeps using the local copies; media a
 // re-import finds that isn't in the map yet stays remote until this tool is run again.
 //
@@ -22,7 +22,7 @@ import {
 import { dirname, join, relative } from 'node:path';
 
 const CONTENT_DIR = 'content';
-const MEDIA_ROOT = 'media-da';
+const MEDIA_ROOT = 'media';
 const MAP_FILE = 'tools/importer/media-map.json';
 const CONCURRENCY = 6;
 
@@ -90,7 +90,7 @@ function listPages(target) {
     const walk = (d) => readdirSync(d, { withFileTypes: true }).forEach((e) => {
       const p = join(d, e.name);
       if (e.isDirectory()) {
-        if (e.name !== MEDIA_ROOT) walk(p);
+        if (e.name !== MEDIA_ROOT && e.name !== 'media-da') walk(p);
       } else if (e.name.endsWith('.plain.html')) out.push(p);
     });
     walk(asDir);
