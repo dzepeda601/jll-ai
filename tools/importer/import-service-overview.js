@@ -363,8 +363,13 @@ export default {
     });
 
     // https://www.jll.com/en-us/services/capital-markets -> /en-us/services/capital-markets;
-    // a folder URL (trailing slash) maps to that folder's index document.
-    const { pathname } = new URL(params.originalURL);
+    // a folder URL (trailing slash) maps to that folder's index document. Pages listed in
+    // PATH_OVERRIDES are placed elsewhere (e.g. demo pages under /demo-sites/).
+    const PATH_OVERRIDES = {
+      '/en-us/services/financing': '/demo-sites/financing',
+    };
+    const { pathname: sourcePath } = new URL(params.originalURL);
+    const pathname = PATH_OVERRIDES[sourcePath.replace(/\/$/, '')] || sourcePath;
     const rawPath = (pathname.endsWith('/') ? `${pathname}index` : pathname).replace(/\.html?$/, '');
     const path = WebImporter.FileUtils.sanitizePath(rawPath);
 

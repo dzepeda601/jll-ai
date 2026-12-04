@@ -6,6 +6,7 @@ import cleanupTransformer from './transformers/jll-cleanup.js';
 import serviceOverviewCleanupTransformer from './transformers/service-overview-cleanup.js';
 import serviceOverviewSectionsTransformer from './transformers/service-overview-sections.js';
 import servicesHubTransformer from './transformers/services-hub.js';
+import pageCorrectionsTransformer from './transformers/jll-page-corrections.js';
 // The services hub reuses the service-overview transformers (both accept the "services-hub"
 // template name and apply the service-overview rules) plus its own services-hub.js: it reads
 // every page of the paginated search results in preprocess and turns the media-less hero into
@@ -67,7 +68,11 @@ const parsers = {
 const sectionTransformers = [serviceOverviewSectionsTransformer];
 const fragmentTransformers = [];
 const lateTransformers = [...sectionTransformers, ...fragmentTransformers];
-const transformers = [cleanupTransformer, serviceOverviewCleanupTransformer, servicesHubTransformer, ...lateTransformers];
+const correctionTransformers = [pageCorrectionsTransformer];
+const transformers = [
+  cleanupTransformer, serviceOverviewCleanupTransformer, servicesHubTransformer,
+  ...lateTransformers, ...correctionTransformers,
+];
 const earlyTransformers = transformers.filter((fn) => !lateTransformers.includes(fn));
 // Catalog selectors (pageInstances, pageCleanup) count the <script> and <hr> elements the importer
 // removes before transform, so a catalog template finds its targets in preprocess.

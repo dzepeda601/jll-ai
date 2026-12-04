@@ -2509,7 +2509,11 @@ var CustomImportScript = (() => {
         WebImporter.rules.transformBackgroundImages(element, document);
         WebImporter.rules.adjustImageUrls(element, url, params.originalURL);
       });
-      const { pathname } = new URL(params.originalURL);
+      const PATH_OVERRIDES = {
+        "/en-us/services/financing": "/demo-sites/financing"
+      };
+      const { pathname: sourcePath } = new URL(params.originalURL);
+      const pathname = PATH_OVERRIDES[sourcePath.replace(/\/$/, "")] || sourcePath;
       const rawPath = (pathname.endsWith("/") ? `${pathname}index` : pathname).replace(/\.html?$/, "");
       const path = WebImporter.FileUtils.sanitizePath(rawPath);
       return [{

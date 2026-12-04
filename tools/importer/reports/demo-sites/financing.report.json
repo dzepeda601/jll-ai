@@ -1,0 +1,20 @@
+{
+  "status": "success",
+  "url": "https://www.jll.com/en-us/services/financing",
+  "path": "demo-sites/financing",
+  "timestamp": "2026-12-04T01:40:27.582Z",
+  "title": "Real estate financing services - Capital markets | JLL",
+  "template": "service-overview",
+  "blocks": [
+    "hero-split",
+    "cards-stats",
+    "cards-eyebrow",
+    "cards-eyebrow",
+    "cards-eyebrow",
+    "hero-photo-panel",
+    "columns-alternating",
+    "carousel-split",
+    "form"
+  ],
+  "importScript": "314563c945f6"
+}
