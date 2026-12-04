@@ -3,6 +3,7 @@
 
 import cardsEyebrowParser from './parsers/cards-eyebrow.js';
 import cleanupTransformer from './transformers/jll-cleanup.js';
+import localizeMedia from './jll-local-media.js';
 import serviceOverviewCleanupTransformer from './transformers/service-overview-cleanup.js';
 import serviceOverviewSectionsTransformer from './transformers/service-overview-sections.js';
 import servicesHubTransformer from './transformers/services-hub.js';
@@ -178,6 +179,8 @@ export default {
     const { pathname } = new URL(params.originalURL);
     const rawPath = (pathname.endsWith('/') ? `${pathname}index` : pathname).replace(/\.html?$/, '');
     const path = WebImporter.FileUtils.sanitizePath(rawPath);
+    // Use the copies stored in the project's media folder (tools/importer/media-map.json).
+    localizeMedia(main, path);
 
     return [{
       element: main,

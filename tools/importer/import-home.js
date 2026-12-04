@@ -8,6 +8,7 @@ import columnsAlternatingParser from './parsers/columns-alternating.js';
 import carouselSplitParser from './parsers/carousel-split.js';
 import heroBannerParser from './parsers/hero-banner.js';
 import cleanupTransformer from './transformers/jll-cleanup.js';
+import localizeMedia from './jll-local-media.js';
 import sectionsTransformer from './transformers/jll-sections.js';
 
 const PAGE_TEMPLATE = {
@@ -245,6 +246,8 @@ export default {
     const homePath = /^\/en-us\/?$/.test(pathname) ? '/' : pathname;
     const rawPath = (homePath.endsWith('/') ? `${homePath}index` : homePath).replace(/\.html?$/, '');
     const path = WebImporter.FileUtils.sanitizePath(rawPath);
+    // Use the copies stored in the project's media folder (tools/importer/media-map.json).
+    localizeMedia(main, path);
 
     return [{
       element: main,

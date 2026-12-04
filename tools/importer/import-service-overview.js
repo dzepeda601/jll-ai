@@ -10,6 +10,7 @@ import accordionDividedParser from './parsers/accordion-divided.js';
 import carouselSplitParser from './parsers/carousel-split.js';
 import formParser from './parsers/form.js';
 import cleanupTransformer from './transformers/jll-cleanup.js';
+import localizeMedia from './jll-local-media.js';
 import serviceOverviewCleanupTransformer from './transformers/service-overview-cleanup.js';
 import serviceOverviewSectionsTransformer from './transformers/service-overview-sections.js';
 // jll-sections.js is the home template's section transformer (one break per first-match
@@ -372,6 +373,8 @@ export default {
     const pathname = PATH_OVERRIDES[sourcePath.replace(/\/$/, '')] || sourcePath;
     const rawPath = (pathname.endsWith('/') ? `${pathname}index` : pathname).replace(/\.html?$/, '');
     const path = WebImporter.FileUtils.sanitizePath(rawPath);
+    // Use the copies stored in the project's media folder (tools/importer/media-map.json).
+    localizeMedia(main, path);
 
     return [{
       element: main,

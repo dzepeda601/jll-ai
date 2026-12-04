@@ -8,6 +8,7 @@ import columnsAlternatingParser from './parsers/columns-alternating.js';
 import carouselSplitParser from './parsers/carousel-split.js';
 import formParser from './parsers/form.js';
 import cleanupTransformer from './transformers/jll-cleanup.js';
+import localizeMedia from './jll-local-media.js';
 import serviceOverviewCleanupTransformer from './transformers/service-overview-cleanup.js';
 import serviceOverviewSectionsTransformer from './transformers/service-overview-sections.js';
 // Service design pages reuse the service-overview transformers: both accept the
@@ -297,6 +298,8 @@ export default {
     const { pathname } = new URL(params.originalURL);
     const rawPath = (pathname.endsWith('/') ? `${pathname}index` : pathname).replace(/\.html?$/, '');
     const path = WebImporter.FileUtils.sanitizePath(rawPath);
+    // Use the copies stored in the project's media folder (tools/importer/media-map.json).
+    localizeMedia(main, path);
 
     return [{
       element: main,
